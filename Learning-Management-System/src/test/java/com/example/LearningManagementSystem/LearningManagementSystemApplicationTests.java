@@ -1,4 +1,4 @@
-package com.example.Learning.Management.System;
+package com.example.LearningManagementSystem;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

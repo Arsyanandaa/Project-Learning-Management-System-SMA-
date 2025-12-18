@@ -1,4 +1,4 @@
-package com.example.Learning.Management.System;
+package com.example.LearningManagementSystem;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

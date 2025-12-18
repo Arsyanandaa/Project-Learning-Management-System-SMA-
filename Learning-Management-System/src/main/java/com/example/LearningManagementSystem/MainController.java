@@ -1,4 +1,4 @@
-package com.example.Learning.Management.System;
+package com.example.LearningManagementSystem;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
