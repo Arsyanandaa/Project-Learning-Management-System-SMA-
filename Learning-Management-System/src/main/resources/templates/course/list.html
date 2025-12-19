@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All Courses')}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+            <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <h1>All Courses</h1>
+            </header>
+
+            <div class="glass-card table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Description</th>
+                            <th>Teacher</th>
+                            <th>Students</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="course : ${courses}">
+                            <td th:text="${course.name}" style="font-weight: 500;">Name</td>
+                            <td th:text="${course.description}" style="color: #6b7280;">Desc</td>
+                            <td th:text="${course.teacher.name}">Teacher</td>
+                            <td><span class="badge badge-primary" th:text="${course.students.size()}">0</span></td>
+                            <td>
+                                <a th:href="@{/guru/courses/view/{id}(id=${course.id})}" style="font-weight: 600;">View</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

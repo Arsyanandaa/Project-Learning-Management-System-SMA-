@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Courses')}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+            <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <h1 style="color: var(--dark); margin: 0;">My Courses</h1>
+            </div>
+
+            <div th:if="${courses.empty}" class="glass-card" style="text-align: center; padding: 3rem; color: #9ca3af;">
+                <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                <p>You are not enrolled in any courses yet.</p>
+            </div>
+
+            <div th:if="${!courses.empty}" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div th:each="course : ${courses}" class="glass-card course-card" style="display: flex; flex-direction: column; height: 100%;">
+                    <div style="height: 120px; background: linear-gradient(135deg, var(--primary), var(--secondary)); margin: -1.5rem -1.5rem 1rem -1.5rem; border-radius: 16px 16px 0 0; display: flex; align-items: flex-end; padding: 1.5rem; color: white;">
+                        <h3 th:text="${course.name}" style="margin: 0; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Course Name</h3>
+                    </div>
+                    
+                    <div style="flex: 1; margin-bottom: 1rem;">
+                        <p style="font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;"><i class="fas fa-chalkboard-teacher" style="width: 20px;"></i> <span th:text="${course.teacher.name}">Teacher</span></p>
+                        <p th:text="${course.description}" style="color: #4b5563; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">Description</p>
+                    </div>
+                    
+                    <a th:href="@{/siswa/courses/view/{id}(id=${course.id})}" class="btn btn-primary" style="width: 100%; text-align: center;">
+                        Open Class <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

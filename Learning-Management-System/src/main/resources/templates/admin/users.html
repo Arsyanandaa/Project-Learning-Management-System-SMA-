@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User Management')}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+            <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <h1>User Management</h1>
+                <a href="/admin/users/new" class="btn btn-primary"><i class="fas fa-user-plus"></i> Add User</a>
+            </header>
+
+            <div class="glass-card table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td th:text="${user.username}" style="font-weight: 500;">Username</td>
+                            <td th:text="${user.name}">Name</td>
+                            <td>
+                                <span class="badge" 
+                                      th:classappend="${user.role.name() == 'ADMIN' ? 'badge-warning' : (user.role.name() == 'GURU' ? 'badge-primary' : 'badge-success')}"
+                                      th:text="${user.role}">ROLE</span>
+                            </td>
+                            <td>
+                                <a th:href="@{/admin/users/edit/{id}(id=${user.id})}" style="margin-right: 0.5rem;"><i class="fas fa-edit"></i></a>
+                                <a th:href="@{/admin/users/delete/{id}(id=${user.id})}" onclick="return confirm('Delete user?')" style="color: var(--danger);"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+package com.example.LearningManagementSystem.repository;
+
+import com.example.LearningManagementSystem.entity.Course;
+import com.example.LearningManagementSystem.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface CourseRepository extends JpaRepository<Course, Long> {
+    List<Course> findByTeacher(User teacher);
+
+    // Find courses where student is enrolled
+    List<Course> findByStudentsContaining(User student);
+}

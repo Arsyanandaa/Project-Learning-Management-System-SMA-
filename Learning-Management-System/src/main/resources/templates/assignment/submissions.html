@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Grading')}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+             <div style="margin-bottom: 2rem;">
+                <a th:href="@{'/guru/courses/view/' + ${assignment.course.id}}" style="color: #6b7280; font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Back to Course</a>
+            </div>
+
+            <header style="margin-bottom: 2rem;">
+                <h1>Grading: <span th:text="${assignment.title}" style="color: var(--primary);">Title</span></h1>
+                <p style="color: #6b7280;" th:text="${#temporals.format(assignment.deadline, 'dd MMM yyyy HH:mm')}">Deadline</p>
+            </header>
+
+            <div class="glass-card table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Submitted At</th>
+                        <th>File</th>
+                        <th>Grade</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="submission : ${submissions}">
+                        <td style="font-weight: 500;" th:text="${submission.student.name}">Student</td>
+                        <td th:text="${#temporals.format(submission.submittedAt, 'dd/MM HH:mm')}">Date</td>
+                        <td>
+                             <a th:if="${submission.fileUrl}" th:href="@{'/uploads/' + ${submission.fileUrl}}" target="_blank" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background: #eff6ff;"><i class="fas fa-paperclip"></i> View</a>
+                        </td>
+                        <form th:action="@{/guru/assignments/grade}" method="post">
+                            <input type="hidden" name="submissionId" th:value="${submission.id}" />
+                            <td>
+                                <input type="number" name="grade" th:value="${submission.grade}" min="0" max="100" style="width: 80px; margin-bottom: 0; padding: 0.5rem;" required />
+                            </td>
+                            <td>
+                                <input type="text" name="notes" th:value="${submission.notes}" placeholder="Feedback..." style="margin-bottom: 0; padding: 0.5rem;" />
+                            </td>
+                            <td>
+                                <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Save</button>
+                            </td>
+                        </form>
+                    </tr>
+                    <tr th:if="${submissions.empty}">
+                        <td colspan="6" style="text-align: center; padding: 2rem; color: #9ca3af;">No submissions yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

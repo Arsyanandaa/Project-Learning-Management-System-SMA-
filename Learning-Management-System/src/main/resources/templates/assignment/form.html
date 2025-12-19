@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create Assignment')}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+             <div style="margin-bottom: 2rem;">
+                <a th:href="@{'/guru/courses/view/' + ${assignment.course.id}}" style="color: #6b7280; font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Back to Course</a>
+            </div>
+
+            <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+                <h1 style="margin-bottom: 0.5rem;">Create Assignment</h1>
+                <p style="color: #6b7280; margin-bottom: 2rem;">For Course: <span th:text="${assignment.course.name}" style="font-weight: 600; color: var(--primary);">Course</span></p>
+
+                <form th:action="@{/guru/assignments/save}" th:object="${assignment}" method="post">
+                    <input type="hidden" name="courseId" th:value="${assignment.course.id}" />
+                    <input type="hidden" th:field="*{id}" />
+
+                    <div>
+                        <label>Title</label>
+                        <input type="text" th:field="*{title}" placeholder="e.g. Algebra Homework 1" required />
+                    </div>
+
+                    <div>
+                        <label>Description</label>
+                        <textarea th:field="*{description}" placeholder="Instructions for students..." style="min-height: 150px;"></textarea>
+                    </div>
+
+                    <div>
+                        <label>Deadline</label>
+                        <input type="datetime-local" th:field="*{deadline}" required />
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button type="submit" class="btn btn-primary">Save Assignment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

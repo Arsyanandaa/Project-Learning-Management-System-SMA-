@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Assignment Details')}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+            <div style="margin-bottom: 2rem;">
+                <a th:href="@{'/siswa/courses/view/' + ${assignment.course.id}}" style="color: #6b7280; font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Back to Course</a>
+            </div>
+
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <div style="border-left: 4px solid var(--primary); padding-left: 1rem;">
+                    <h1 th:text="${assignment.title}" style="margin-bottom: 0.5rem; font-size: 1.75rem;">Title</h1>
+                    <p style="color: #6b7280; margin-bottom: 0.5rem;"><i class="fas fa-clock"></i> Deadline: <span th:text="${#temporals.format(assignment.deadline, 'dd MMM yyyy HH:mm')}" style="font-weight: 500; color: var(--danger);">Date</span></p>
+                </div>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.05);">
+                    <h4 style="margin-bottom: 0.5rem;">Instructions</h4>
+                    <p th:text="${assignment.description}" style="line-height: 1.6; color: #374151;">Description</p>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-file-upload" style="color: var(--secondary);"></i> Your Submission
+                </h3>
+
+                <div th:if="${submission != null}" style="background: rgba(255,255,255,0.5); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--glass-border);">
+                    <div style="display: flex; gap: 2rem; margin-bottom: 1rem;">
+                        <div>
+                            <small style="color: #6b7280; display: block; margin-bottom: 0.25rem;">Status</small>
+                            <span class="badge" style="background: var(--success); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem;">Submitted</span>
+                        </div>
+                        <div>
+                            <small style="color: #6b7280; display: block; margin-bottom: 0.25rem;">Submitted At</small>
+                            <span th:text="${#temporals.format(submission.submittedAt, 'dd MMM yyyy HH:mm')}" style="font-weight: 500;">Date</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <a th:if="${submission.fileUrl}" th:href="@{'/uploads/' + ${submission.fileUrl}}" target="_blank" class="btn" style="background: white; border: 1px solid var(--gray-200); color: var(--dark); padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <i class="fas fa-paperclip"></i> View Submitted File
+                        </a>
+                    </div>
+                    
+                    <div th:if="${submission.grade != null}" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1rem; border-radius: 8px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: #166534;">Grade</strong>
+                            <span th:text="${submission.grade + ' / 100'}" style="font-size: 1.25rem; font-weight: bold; color: #15803d;">0 / 100</span>
+                        </div>
+                        <div th:if="${submission.notes}">
+                            <small style="color: #166534; display: block; margin-bottom: 0.25rem;">Teacher Notes:</small>
+                            <p th:text="${submission.notes}" style="margin: 0; color: #14532d;">Notes</p>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${submission.grade == null}" style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 1rem; border-radius: 8px; color: #1e40af;">
+                        <i class="fas fa-info-circle"></i> Waiting for grading.
+                    </div>
+                </div>
+
+                <div th:if="${submission == null}">
+                    <div style="text-align: center; padding: 2rem; border: 2px dashed var(--gray-200); border-radius: 12px; margin-bottom: 1.5rem;">
+                         <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #d1d5db; margin-bottom: 1rem;"></i>
+                         <p style="color: #6b7280; margin-bottom: 1.5rem;">You haven't submitted anything yet.</p>
+                         
+                         <form th:action="@{/siswa/assignments/submit}" method="post" enctype="multipart/form-data" style="max-width: 400px; margin: 0 auto;">
+                            <input type="hidden" name="assignmentId" th:value="${assignment.id}" />
+                            <div class="file-input-wrapper" style="margin-bottom: 1rem;">
+                                <input type="file" name="file" required class="form-control" style="padding: 0.5rem; background: white;" />
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-upload"></i> Submit Assignment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                 <!-- Re-submit option if not graded? Optional enhancement -->
+                <div th:if="${submission != null && submission.grade == null}" style="margin-top: 1rem; text-align: center;">
+                    <details>
+                        <summary style="cursor: pointer; color: var(--primary); font-size: 0.9rem;">Resubmit Assignment?</summary>
+                        <div style="margin-top: 1rem; padding: 1rem; border: 1px dashed var(--primary); border-radius: 8px; background: #eff6ff;">
+                             <form th:action="@{/siswa/assignments/submit}" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="assignmentId" th:value="${assignment.id}" />
+                                <input type="file" name="file" required style="margin-bottom: 0.5rem;" />
+                                <button type="submit" class="btn btn-primary btn-sm">Update Submission</button>
+                            </form>
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${course.name})}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+             <div style="margin-bottom: 2rem;">
+                <a href="/siswa/courses" style="color: #6b7280; font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Back to My Classes</a>
+            </div>
+
+            <div class="glass-card" style="margin-bottom: 2rem; background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border: none;">
+                <h1 th:text="${course.name}" style="margin-bottom: 0.5rem; color: white;">Course Name</h1>
+                <p th:text="${course.description}" style="font-size: 1.1rem; opacity: 0.9;">Description</p>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; align-items: center;">
+                    <div class="badge" style="background: rgba(255,255,255,0.2); color: white;">
+                        <i class="fas fa-user-tie"></i> <span th:text="${course.teacher.name}">Guru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Learning Path</h2>
+                
+                <div th:if="${materials.empty}" class="glass-card" style="text-align: center; padding: 3rem; color: #9ca3af;">
+                    <p>No materials posted yet. Check back later!</p>
+                </div>
+
+                <div th:each="material, iterStat : ${materials}" class="glass-card" style="margin-bottom: 1.5rem; display: flex; gap: 1.5rem;">
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: start; min-width: 60px;">
+                        <div style="width: 40px; height: 40px; background: var(--gray-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary);" th:text="${iterStat.count}">1</div>
+                        <div style="width: 2px; flex: 1; background: var(--gray-100); margin-top: 0.5rem;" th:if="${!iterStat.last}"></div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3 th:text="${material.title}" style="font-size: 1.25rem;">Title</h3>
+                        <p th:text="${material.content}" style="color: #6b7280; margin-bottom: 1rem;">Content</p>
+                        
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                             <div th:if="${material.fileUrl}">
+                                  <a th:href="@{'/uploads/' + ${material.fileUrl}}" target="_blank" class="btn" style="background: #eff6ff; color: var(--primary); font-size: 0.9rem; padding: 0.5rem 1rem;">
+                                     <i class="fas fa-download"></i> Download
+                                  </a>
+                             </div>
+                             
+                             <!-- Progress Toggle -->
+                             <form th:action="@{/siswa/materials/complete}" method="post" style="margin: 0;">
+                                 <input type="hidden" name="materialId" th:value="${material.id}" />
+                                 <input type="hidden" name="courseId" th:value="${course.id}" />
+                                 
+                                 <button type="submit" 
+                                         class="btn" 
+                                         th:classappend="${progressMap[material.id] ? 'btn-success' : ''}"
+                                         th:style="${progressMap[material.id] ? 'background: var(--success); color: white;' : 'background: white; border: 1px solid var(--gray-200); color: var(--gray-800);'}"
+                                         style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                     <i class="fas" th:classappend="${progressMap[material.id] ? 'fa-check-circle' : 'fa-circle'}"></i> 
+                                     <span th:text="${progressMap[material.id] ? 'Completed' : 'Mark as Done'}">Mark as Done</span>
+                                 </button>
+                             </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignments Link/Section -->
+             <!-- Ideally we list assignments here. For now simpler MVP -->
+        </div>
+    </div>
+
+</body>
+</html>

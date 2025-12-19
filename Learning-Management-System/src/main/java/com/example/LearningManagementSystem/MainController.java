@@ -3,13 +3,11 @@ package com.example.LearningManagementSystem;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
-
-@Controller("/")
+@Controller
 public class MainController {
 
-    @GetMapping
+    @GetMapping("/")
     public String index() {
-        return "index.html";
+        return "index";
     }
-
 }

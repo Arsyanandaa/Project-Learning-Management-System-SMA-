@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Course')}"></head>
+<body>
+
+    <div class="app-container">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        
+        <div class="main-content">
+             <div style="margin-bottom: 2rem;">
+                <a href="/guru/courses" style="color: #6b7280; font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Back to Courses</a>
+            </div>
+
+            <div class="glass-card" style="max-width: 700px; margin: 0 auto;">
+                <h1 style="margin-bottom: 2rem;">Course Details</h1>
+
+                <form th:action="@{/guru/courses/save}" th:object="${course}" method="post">
+                    <input type="hidden" th:field="*{id}" />
+
+                    <div>
+                        <label>Course Name</label>
+                        <input type="text" th:field="*{name}" placeholder="e.g. Mathematics 101" required />
+                    </div>
+
+                    <div>
+                         <label>Description</label>
+                         <textarea th:field="*{description}" placeholder="What is this course about?" style="min-height: 120px;"></textarea>
+                    </div>
+
+                    <!-- Hidden teacher field, handled in controller/service automatically based on login or predefined -->
+                    <!-- But if Admin is editing, might need teacher selector. 
+                         For MVP, we assume current user (Guru) or simple assignment. 
+                         The previous form didn't seem to have a teacher selector, relying on Controller logic. -->
+
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button type="submit" class="btn btn-primary">Save Course</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
